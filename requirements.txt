@@ -1,0 +1,22 @@
+# --- Core web app ---
+Flask>=3.0
+Flask-Cors>=4.0
+Flask-SQLAlchemy>=3.1
+python-dotenv>=1.0
+requests>=2.31
+Pillow>=10.0
+
+# --- Speech ---
+faster-whisper>=1.0
+av>=12,<18   # av 19 breaks faster-whisper (metadata_errors error)
+gTTS>=2.5
+deep-translator>=1.11
+pyttsx3>=2.90
+
+# --- Image generation (Stable Diffusion) ---
+# If torch fails: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+diffusers>=0.27
+transformers>=4.40
+accelerate>=0.30
+safetensors

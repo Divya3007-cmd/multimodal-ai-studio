@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block heading %}Welcome to AI Studio{% endblock %}
+{% block subheading %}<p class="sub">Choose a mode below to get started</p>{% endblock %}
+{% block content %}
+<div class="mode-grid">
+  {% for slug, f in features.items() %}
+  <a class="panel mode-card" href="/{{ slug }}">
+    <div class="mode-icon">{{ f.icon }}</div>
+    <h3>{{ f.title }}</h3>
+    <p>{{ f.card }}</p>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="panel checklist">
+  <div class="label">Setup checklist</div>
+  <ul>
+    <li id="ck-env"><span class="box"></span>Configure API keys in the .env file</li>
+    <li id="ck-deps"><span class="box"></span>Install required AI dependencies</li>
+    <li id="ck-mods"><span class="box"></span>Verify all AI modules are enabled</li>
+    <li id="ck-api"><span class="box"></span><a href="/status">Check API and service status</a></li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+fetch("/api/status").then(r => r.json()).then(s => {
+  const set = (id, ok) => document.getElementById(id).classList.add(ok ? "done" : "todo");
+  set("ck-env", s.env_file); set("ck-deps", s.deps_ok); set("ck-mods", s.all_ok); set("ck-api", s.ollama_ok);
+}).catch(() => {});
+</script>
+{% endblock %}

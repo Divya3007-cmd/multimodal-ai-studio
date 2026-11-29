@@ -1,0 +1,9 @@
+# --- GitHub upload exclusions ---
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+instance/
+backend/uploads/
+backend/generated/

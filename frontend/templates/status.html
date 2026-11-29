@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}API Status · AI Studio{% endblock %}
+{% block heading %}API Status{% endblock %}
+{% block subheading %}<p class="sub">Check which AI services are ready</p>{% endblock %}
+{% block content %}
+<div class="panel status-panel">
+  <div class="label">Services</div>
+  <ul id="statusList" class="status-list"><li class="muted">Checking…</li></ul>
+  <button class="btn" onclick="load()">🔄 Refresh</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load() {
+  const ul = document.getElementById("statusList");
+  ul.innerHTML = '<li class="muted">Checking…</li>';
+  try {
+    const s = await (await fetch("/api/status")).json();
+    ul.innerHTML = "";
+    for (const [name, ok] of Object.entries(s.services)) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="pill ${ok ? "ok" : "bad"}">${ok ? "Ready" : "Not ready"}</span>`;
+      li.append(" " + name);
+      ul.append(li);
+    }
+  } catch (e) { ul.innerHTML = '<li class="err">Could not reach the server.</li>'; }
+}
+load();
+</script>
+{% endblock %}

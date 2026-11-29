@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Studio{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>AI Studio</div>
+    <nav class="menu">
+      <a href="/" class="{{ 'active' if active == 'home' }}"><span class="mi">🏠</span>Home</a>
+      {% for slug, nf in nav_features.items() %}
+      <a href="/{{ slug }}" class="{{ 'active' if active == slug }}"><span class="mi">{{ nf.icon }}</span>{{ nf.title }}</a>
+      {% endfor %}
+    </nav>
+    <a href="/status" class="api-status {{ 'active' if active == 'status' }}"><span class="mi">⚙️</span>API Status</a>
+    <div class="build-tag">build {{ build }}</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <h1>{% block heading %}{% endblock %}</h1>
+      {% block subheading %}{% endblock %}
+    </header>
+    <main class="content">{% block content %}{% endblock %}</main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
